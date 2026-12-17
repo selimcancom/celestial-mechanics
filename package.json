@@ -1,0 +1,76 @@
+{
+  "name": "@selimcan/celestial-mechanics",
+  "version": "1.0.0",
+  "description": "Clean-room TypeScript ephemeris, IAU 2006/2000B reference frame reduction, astrometric/apparent observation, and passage search library.",
+  "license": "MIT",
+  "author": {
+    "name": "Selimcan Yazilim Sanayi ve Ticaret Ltd. Sti.",
+    "email": "info@selimcan.com",
+    "url": "https://selimcan.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/selimcancom/celestial-mechanics.git"
+  },
+  "homepage": "https://github.com/selimcancom/celestial-mechanics#readme",
+  "bugs": {
+    "url": "https://github.com/selimcancom/celestial-mechanics/issues",
+    "email": "info@selimcan.com"
+  },
+  "keywords": [
+    "astronomy",
+    "celestial-mechanics",
+    "ephemeris",
+    "icrf",
+    "iau-2006",
+    "iau-2000b",
+    "precession",
+    "nutation",
+    "aberration",
+    "spk",
+    "de441",
+    "astrometry",
+    "typescript"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings src test",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@selimcan/astronomy-calendar": "^1.0.0",
+    "@selimcan/sky-geometry": "^1.0.0",
+    "@selimcan/spk-reader": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "oxlint": "1.98.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
